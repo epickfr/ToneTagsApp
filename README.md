@@ -1,16 +1,8 @@
 ToneTagsApp
 
-Text loses tone. ToneTagsApp brings it back.
-An app and website that helps people connect more smoothly with neurodivergent individuals by clarifying intent, simulating vocal tone, and showing how someone would actually come across in person.
-
-What it does
-
-• Clarifies intent with clear, easy-to-read tone indicators.
-
-• Simulates vocal tone so you can hear the inflection behind a text.
-
-• Shows real-life delivery by illustrating the facial expressions and body language that match the message.
-
-Why it matters
-
-Without vocal inflection or body language, simple messages can easily trigger overthinking or misunderstandings. ToneTagsApp gives neurodivergent users and their friends the full context of a face-to-face conversation—right inside their chat.
+An app and website for copying tone tags, checking real-life examples of how they sound, and putting together clear messages for neurodivergent friends and online chats.
+What's inside:
+• Copy-paste tag list so you don't have to remember every single tone indicator off the top of your head.
+• Usage examples that explain the intent, vocal tone, and how the message would come across face-to-face.
+• Message builder to pair your text with the right tag in a couple of clicks.
+Built to cut down on texting misunderstandings and make online conversations less stressful. Currently a work in progress—suggestions and PRs are welcome.
