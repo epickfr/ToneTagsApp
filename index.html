@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e1f22">
+<title>Tone Tags</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235865f2'/%3E%3Crect x='12' y='14' width='40' height='28' rx='8' fill='white'/%3E%3Cpath d='M18 40v10l12-10z' fill='white'/%3E%3Ctext x='32' y='33' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='18' fill='%235865f2'%3E/j%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #1e1f22;
+  --bg-elev: #232428;
+  --surface: #2b2d31;
+  --surface-hover: #313338;
+  --surface-active: #383a40;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f2f3f5;
+  --text-body: #dbdee1;
+  --muted: #949ba4;
+  --blurple: #5865f2;
+  --blurple-hover: #4752c4;
+  --green: #23a55a;
+  --danger: #f23f43;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --font-sans: "gg sans", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f4f5f8;
+  --bg-elev: #e9ebf0;
+  --surface: #ffffff;
+  --surface-hover: #f4f5f8;
+  --surface-active: #e8eaf0;
+  --border: rgba(15, 20, 35, 0.1);
+  --border-strong: rgba(15, 20, 35, 0.18);
+  --text: #17181c;
+  --text-body: #2e3035;
+  --muted: #5c606b;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+[hidden] { display: none !important; }
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { width: 18px; height: 18px; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blurple); outline-offset: 2px; }
+kbd { font-family: var(--font-mono); font-size: 11px; background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 5px; padding: 1px 6px; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+
+.app-shell { max-width: 1140px; margin: 0 auto; padding: 20px 20px 36px; }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.site-header h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.4px; }
+.brand-sub { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 1px solid transparent; border-radius: var(--radius-sm);
+  padding: 8px 14px; font-weight: 600; font-size: 13.5px;
+  background: var(--surface-active); color: var(--text);
+  transition: background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--blurple); color: #fff; }
+.btn-primary:hover { background: var(--blurple-hover); }
+.btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text-body); }
+.btn-ghost:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--text); }
+.btn-icon { padding: 8px; background: var(--surface); border-color: var(--border); color: var(--text-body); }
+.btn-icon:hover { background: var(--surface-hover); color: var(--text); }
+.btn-lg { padding: 12px 20px; font-size: 15px; border-radius: 10px; }
+.btn.is-copied { background: var(--green) !important; color: #fff !important; border-color: transparent !important; }
+
+.link-btn { background: none; border: 0; color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 4px 6px; border-radius: 6px; }
+.link-btn:hover { color: var(--text); background: var(--surface-hover); }
+
+.mode-tabs { display: flex; gap: 4px; padding: 4px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; width: fit-content; }
+.mode-tab { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 0; border-radius: 9px; padding: 9px 18px; color: var(--muted); font-weight: 600; font-size: 14px; }
+.mode-tab:hover { color: var(--text); }
+.mode-tab.is-active { background: var(--surface-active); color: var(--text); }
+.pill-count { font-size: 11.5px; font-weight: 700; min-width: 20px; text-align: center; padding: 1px 6px; border-radius: 999px; background: var(--blurple); color: #fff; }
+
+.toolbar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.search-wrap { position: relative; display: flex; align-items: center; }
+.search-icon { position: absolute; left: 14px; color: var(--muted); pointer-events: none; }
+#search-input { width: 100%; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px 44px 12px 42px; font-size: 15px; color: var(--text); }
+#search-input:focus { outline: none; border-color: var(--blurple); }
+#search-input::-webkit-search-cancel-button { display: none; }
+.search-kbd { position: absolute; right: 13px; pointer-events: none; }
+.search-clear { position: absolute; right: 8px; background: var(--surface-active); border: 0; border-radius: 7px; padding: 5px; color: var(--muted); display: flex; }
+.search-clear:hover { color: var(--text); }
+
+.toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.chip-scroller { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 2px 0; flex: 1 1 auto; min-width: 0; }
+.filter-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-body); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.filter-chip:hover { background: var(--surface-hover); }
+.filter-chip.is-active { background: rgba(88, 101, 242, 0.16); border-color: var(--blurple); color: var(--text); }
+.cat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--blurple)); flex: 0 0 auto; }
+.chip-num { font-size: 11px; color: var(--muted); font-weight: 700; }
+.sort-control select { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px; font-size: 13px; color: var(--text-body); }
+
+.recent-bar { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.recent-label { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.recent-list { display: flex; gap: 6px; flex-wrap: wrap; }
+.recent-pill { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-body); border-radius: 7px; padding: 3px 9px; }
+.recent-pill:hover { border-color: var(--blurple); color: var(--text); }
+
+.results-meta { margin: 14px 2px 0; font-size: 13px; color: var(--muted); }
+.results-meta:empty { display: none; }
+.dictionary-sections { display: flex; flex-direction: column; gap: 28px; margin-top: 6px; }
+.cat-section { --accent: #5865f2; }
+.cat-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.cat-icon-badge { font-size: 21px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: var(--bg-elev); border: 1px solid var(--border); }
+.cat-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cat-title-group h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.rsd-badge { font-size: 11.5px; font-weight: 700; color: #4fe08d; background: rgba(35, 165, 90, 0.14); border: 1px solid rgba(35, 165, 90, 0.32); padding: 1px 8px; border-radius: 999px; }
+[data-theme="light"] .rsd-badge { color: #167343; }
+.cat-count { margin-left: auto; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 13px; }
+.tag-card { --accent: #5865f2; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.15s ease; }
+.tag-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tag-main-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.tag-pill-main { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); border-radius: 10px; padding: 4px 12px; display: inline-flex; align-items: center; gap: 8px; }
+.tag-pill-main:hover { background: color-mix(in srgb, var(--accent) 23%, transparent); }
+.tag-pill-main .icon { width: 14px; height: 14px; opacity: 0.85; }
+.alias-chip { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--text-body); background: var(--bg-elev); border: 1px dashed var(--border-strong); border-radius: 8px; padding: 4px 9px; }
+.alias-chip:hover { border-color: var(--accent); color: var(--accent); border-style: solid; }
+.star-btn { background: transparent; border: 0; border-radius: 8px; padding: 6px; color: var(--muted); display: grid; place-items: center; flex: 0 0 auto; }
+.star-btn:hover { color: #f0b232; background: var(--surface-hover); }
+.star-btn.is-fav { color: #f0b232; }
+.star-btn.is-fav svg path { fill: currentColor; }
+
+.card-meaning { min-height: 44px; }
+.card-label { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+.card-note { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+
+.example-box { background: #232428; color: #dbdee1; border-radius: 9px; border-left: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); padding: 10px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex: 1 0 auto; }
+.example-content { min-width: 0; flex: 1; }
+.example-tag-label { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: #949ba4; margin-bottom: 3px; }
+.example-text { margin: 0; font-size: 13.5px; line-height: 1.45; color: #dbdee1; overflow-wrap: anywhere; }
+.example-copy-btn { background: #2b2d31; border: 1px solid rgba(255, 255, 255, 0.09); color: #b5bac1; border-radius: 7px; padding: 5px; display: grid; place-items: center; flex: 0 0 auto; }
+.example-copy-btn:hover { background: #383a40; color: #ffffff; }
+.example-copy-btn.is-copied { background: var(--green); color: #fff; border-color: transparent; }
+.example-copy-btn .icon { width: 15px; height: 15px; }
+
+.card-actions { display: flex; align-items: center; gap: 8px; }
+.card-actions .btn { flex: 1; padding: 7px 10px; font-size: 13px; }
+.card-actions .btn-draft { flex: 0 0 auto; min-width: 86px; }
+.card-actions .btn-draft.is-active { background: rgba(88, 101, 242, 0.16); border-color: var(--blurple); color: var(--text); }
+
+.empty-state { text-align: center; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius); padding: 40px 20px; margin-top: 16px; }
+.empty-state h2 { margin: 0 0 6px; font-size: 18px; }
+.empty-state p { color: var(--muted); margin: 0 0 16px; }
+
+.builder-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.builder-editor { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.panel-heading h2 { margin: 0 0 4px; font-size: 19px; }
+.panel-heading p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.field-label { font-size: 12.5px; font-weight: 700; color: var(--text-body); display: block; margin-bottom: 6px; }
+.field-block { display: block; }
+#draft-text { width: 100%; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 15px; line-height: 1.5; color: var(--text); resize: vertical; min-height: 100px; }
+#draft-text:focus { outline: none; border-color: var(--blurple); }
+
+.selected-tags-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 11px; padding: 12px; }
+.draft-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.draft-tag-chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-weight: 700; font-size: 13.5px; background: rgba(88, 101, 242, 0.18); border: 1px solid rgba(88, 101, 242, 0.45); color: var(--text); padding: 4px 6px 4px 10px; border-radius: 8px; }
+.draft-tag-chip button { background: rgba(0, 0, 0, 0.2); border: 0; color: inherit; border-radius: 5px; width: 20px; height: 20px; display: grid; place-items: center; padding: 0; }
+.draft-tag-chip button:hover { background: var(--danger); color: #fff; }
+.draft-tag-chip button .icon { width: 12px; height: 12px; }
+
+.picker-box { display: flex; flex-direction: column; gap: 9px; }
+.chip-scroller.compact { flex: 0 0 auto; }
+.chip-scroller.compact .filter-chip { padding: 4px 10px; font-size: 12px; }
+.picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 6px; max-height: 260px; overflow-y: auto; }
+.picker-chip { display: flex; align-items: center; gap: 7px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; text-align: left; min-width: 0; }
+.picker-chip:hover { background: var(--surface-hover); }
+.picker-chip.is-selected { background: rgba(88, 101, 242, 0.16); border-color: var(--blurple); }
+.picker-chip-tag { font-family: var(--font-mono); font-weight: 700; font-size: 13px; color: var(--accent, var(--blurple)); flex: 0 0 auto; }
+.picker-chip-label { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.builder-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.builder-actions .btn-primary { flex: 1; }
+.builder-hints { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: -6px; flex-wrap: wrap; }
+.char-count { font-size: 12.5px; font-weight: 700; font-family: var(--font-mono); color: var(--muted); }
+.char-count.is-over { color: var(--danger); }
+
+.discord-preview-panel { position: sticky; top: 16px; background: #313338; border-color: rgba(255, 255, 255, 0.08); color: #dbdee1; overflow: hidden; }
+.discord-channel-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid #232428; color: #f2f3f5; font-size: 15px; }
+.channel-name { display: flex; align-items: center; gap: 6px; }
+.channel-name .icon { color: #80848e; }
+.draft-preview-box { padding: 16px 16px 20px; min-height: 130px; }
+.chat-msg { display: flex; align-items: flex-start; gap: 12px; }
+.chat-avatar { width: 40px; height: 40px; border-radius: 50%; background: #5865f2; color: #fff; display: grid; place-items: center; flex: 0 0 auto; margin-top: 2px; }
+.chat-avatar .icon { width: 24px; height: 24px; }
+.chat-msg-body { min-width: 0; flex: 1; }
+.chat-msg-meta { display: flex; align-items: baseline; gap: 8px; }
+.chat-author { color: #f2f3f5; font-weight: 600; font-size: 14.5px; }
+.chat-time { color: #949ba4; font-size: 11.5px; }
+.chat-msg-content { color: #dbdee1; font-size: 15px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin-top: 2px; }
+.chat-msg-content code { background: #2b2d31; border: 1px solid #1e1f22; border-radius: 4px; padding: 0 4px; font-family: var(--font-mono); font-size: 13.5px; }
+
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 13px; }
+
+.toast-region { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 200; pointer-events: none; width: min(92vw, 480px); display: flex; justify-content: center; }
+.toast { display: flex; align-items: center; gap: 10px; background: #111214; color: #f2f3f5; border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 12px; padding: 11px 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42); font-size: 14px; font-weight: 600; animation: toast-in 0.18s ease-out; }
+.toast-icon { width: 22px; height: 22px; border-radius: 50%; background: #23a55a; color: #fff; display: grid; place-items: center; flex: 0 0 auto; }
+.toast.is-error .toast-icon { background: #f23f43; }
+.toast-icon .icon { width: 13px; height: 13px; }
+.toast-sub { display: block; font-weight: 500; font-size: 12px; color: #b5bac1; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 900px) {
+  .builder-layout { grid-template-columns: 1fr; }
+  .discord-preview-panel { position: static; }
+}
+@media (max-width: 620px) {
+  .app-shell { padding: 14px 12px 28px; }
+  .site-header h1 { font-size: 21px; }
+  .mode-tabs { width: 100%; }
+  .mode-tab { flex: 1; justify-content: center; padding: 9px 10px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .card-meaning { min-height: 0; }
+  .picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 3L7.5 21M16.5 3l-2 18M4 8.5h17M3 15.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 18.5V5.5M20 18.5H6.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16 4 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 6.5l3 3" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5" fill="currentColor"/></symbol>
+</svg>
+
+<div class="app-shell">
+  <header class="site-header">
+    <div>
+      <h1>Tone Tags</h1>
+      <p class="brand-sub">Click a tag to copy it, then paste it into Discord</p>
+    </div>
+    <button id="btn-theme" class="btn btn-icon" type="button" aria-label="Switch theme" title="Switch light/dark theme">
+      <svg class="icon" id="theme-icon"><use href="#i-sun"></use></svg>
+    </button>
+  </header>
+
+  <nav class="mode-tabs" role="tablist" aria-label="Mode">
+    <button id="tab-dictionary" class="mode-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="view-dictionary">
+      <svg class="icon"><use href="#i-book"></use></svg>
+      <span>Dictionary</span>
+    </button>
+    <button id="tab-builder" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="view-builder">
+      <svg class="icon"><use href="#i-pen"></use></svg>
+      <span>Message builder</span>
+      <span class="pill-count" id="builder-badge" hidden>0</span>
+    </button>
+  </nav>
+
+  <main id="view-dictionary" role="tabpanel" aria-labelledby="tab-dictionary">
+    <section class="toolbar" aria-label="Search and filter">
+      <div class="search-wrap">
+        <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search tags like /srs, sarc, or a meaning like joking…" aria-label="Search tone tags">
+        <kbd id="search-kbd" class="search-kbd">/</kbd>
+        <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="toolbar-row">
+        <div id="category-pills" class="chip-scroller" role="group" aria-label="Categories"></div>
+        <label class="sort-control">
+          <span class="sr-only">Sort order</span>
+          <select id="sort-select" aria-label="Sort tags">
+            <option value="curated">Default order</option>
+            <option value="alpha">Sort A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div id="recent-bar" class="recent-bar" hidden>
+        <span class="recent-label">Recent:</span>
+        <div id="recent-list" class="recent-list"></div>
+        <button id="btn-clear-recent" class="link-btn" type="button">Clear</button>
+      </div>
+    </section>
+
+    <p id="results-meta" class="results-meta" aria-live="polite"></p>
+    <div id="dictionary-sections" class="dictionary-sections"></div>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <h2 id="empty-title">No tone tags found</h2>
+      <p id="empty-text">Try a different search or category.</p>
+      <button id="btn-empty-clear" class="btn btn-primary" type="button">Show all tags</button>
+    </div>
+  </main>
+
+  <main id="view-builder" role="tabpanel" aria-labelledby="tab-builder" hidden>
+    <div class="builder-layout">
+      <section class="panel builder-editor" aria-label="Message builder">
+        <div class="panel-heading">
+          <h2>Write a message with tone tags</h2>
+          <p>Type your message, click tags to add them, then copy and paste into Discord.</p>
+        </div>
+
+        <label class="field-block">
+          <span class="field-label">Your message</span>
+          <textarea id="draft-text" rows="4" maxlength="4000" placeholder="I am going to throw my computer out the window"></textarea>
+        </label>
+
+        <div class="selected-tags-box">
+          <span class="field-label">Tags attached</span>
+          <div id="draft-tags" class="draft-tags"></div>
+          <p id="draft-tags-empty" class="muted small" style="margin:4px 0 0;">None yet — click tags below to add them.</p>
+        </div>
+
+        <div class="picker-box">
+          <span class="field-label" style="margin-bottom:0;">Click tags to add or remove</span>
+          <div id="picker-pills" class="chip-scroller compact" role="group" aria-label="Filter tags"></div>
+          <div id="picker-grid" class="picker-grid"></div>
+        </div>
+
+        <div class="builder-actions">
+          <button id="btn-copy-draft" class="btn btn-primary btn-lg" type="button">
+            <svg class="icon"><use href="#i-copy"></use></svg>
+            <span>Copy message</span>
+          </button>
+          <button id="btn-clear-draft" class="btn btn-ghost" type="button">Clear</button>
+        </div>
+        <div class="builder-hints">
+          <span id="char-count" class="char-count">0 / 2000</span>
+          <span class="muted small">Shortcut: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to copy</span>
+        </div>
+      </section>
+
+      <section class="panel discord-preview-panel" aria-label="Discord preview">
+        <div class="discord-channel-bar">
+          <div class="channel-name">
+            <svg class="icon"><use href="#i-hash"></use></svg>
+            <strong>Preview</strong>
+          </div>
+        </div>
+        <div class="draft-preview-box">
+          <div id="draft-preview-message"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Paste into Discord with <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>⌘</kbd>+<kbd>V</kbd> on Mac), or long-press on mobile. Nothing leaves your device.
+  </footer>
+</div>
+
+<div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const categories = [
+    { id: "humor", name: "Humor & Playfulness", hint: "", icon: "😄", color: "#f0b232" },
+    { id: "sincerity", name: "Sincerity & Seriousness", hint: "", icon: "🤝", color: "#5865f2" },
+    { id: "reassurance", name: "Reassurance & Boundaries", hint: "Great for RSD", icon: "🛡️", color: "#23a55a" },
+    { id: "connotation", name: "Connotation & Subtext", hint: "", icon: "🎭", color: "#b56ef0" },
+    { id: "context", name: "Context, Literalism & Relationships", hint: "", icon: "💞", color: "#eb459e" }
+  ];
+
+  const entries = [
+    { tag: "/j", aliases: [], label: "Joking", note: "", category: "humor", example: "I am going to throw my computer out the window /j" },
+    { tag: "/hj", aliases: [], label: "Half-joking", note: "partly true, partly a joke", category: "humor", example: "I practically live at the coffee shop now /hj" },
+    { tag: "/s", aliases: ["/sarc"], label: "Sarcastic", note: "", category: "humor", example: "Oh great, another 8 AM meeting, my favorite /s" },
+    { tag: "/lh", aliases: [], label: "Light-hearted", note: "meant gently, no harm", category: "humor", example: "You're such a nerd for knowing that /lh" },
+    { tag: "/t", aliases: [], label: "Teasing", note: "", category: "humor", example: "Took you long enough to reply /t" },
+    { tag: "/ij", aliases: [], label: "Inside joke", note: "", category: "humor", example: "Watch out for the feral squirrels /ij" },
+    { tag: "/pf", aliases: [], label: "Playful", note: "", category: "humor", example: "Fight me on this /pf" },
+
+    { tag: "/srs", aliases: [], label: "Serious", note: "", category: "sincerity", example: "Make sure you drink some water today /srs" },
+    { tag: "/nsrs", aliases: [], label: "Not serious", note: "", category: "sincerity", example: "If you don't share your fries, we aren't friends /nsrs" },
+    { tag: "/gen", aliases: ["/g"], label: "Genuine", note: "completely honest, not sarcastic", category: "sincerity", example: "I really love your outfit today /gen" },
+    { tag: "/genq", aliases: ["/gq"], label: "Genuine question", note: "actually asking, not rhetorical", category: "sincerity", example: "Wait, how does that game mechanic work? /genq" },
+    { tag: "/rh", aliases: ["/rt"], label: "Rhetorical question", note: "no answer needed", category: "sincerity", example: "Why is Monday always so long? /rh" },
+    { tag: "/info", aliases: [], label: "Information", note: "just sharing facts", category: "sincerity", example: "The server maintenance starts at 5 PM /info" },
+
+    { tag: "/nm", aliases: [], label: "Not mad", note: "clarifying a short text isn't angry", category: "reassurance", example: "Okay, sounds good /nm" },
+    { tag: "/nbr", aliases: [], label: "Not being rude", note: "", category: "reassurance", example: "You actually misspelled that word /nbr" },
+    { tag: "/npa", aliases: [], label: "Not passive-aggressive", note: "", category: "reassurance", example: "Thanks for letting me know /npa" },
+    { tag: "/nay", aliases: [], label: "Not at you", note: "venting isn't directed at the reader", category: "reassurance", example: "I hate when people cancel last minute /nay" },
+    { tag: "/nbh", aliases: [], label: "Nobody here", note: "vague-posting isn't about anyone in the chat/server", category: "reassurance", example: "Some people really lack patience /nbh" },
+    { tag: "/nf", aliases: [], label: "Not forced", note: "no pressure to say yes", category: "reassurance", example: "Do you want to hop on a call later? /nf" },
+    { tag: "/lu", aliases: [], label: "Little upset", note: "", category: "reassurance", example: "I wish you had told me sooner /lu" },
+    { tag: "/nav", aliases: [], label: "Not a vent", note: "", category: "reassurance", example: "Today has been super chaotic /nav" },
+
+    { tag: "/pos", aliases: ["/pc"], label: "Positive connotation", note: "", category: "connotation", example: "I'm going to cry over how cute this is /pos" },
+    { tag: "/neg", aliases: ["/nc"], label: "Negative connotation", note: "", category: "connotation", example: "I'm going to cry over this homework /neg" },
+    { tag: "/neu", aliases: [], label: "Neutral connotation", note: "", category: "connotation", example: "I saw your message earlier /neu" },
+
+    { tag: "/li", aliases: [], label: "Literally", note: "", category: "context", example: "I have been awake for 24 hours /li" },
+    { tag: "/hyp", aliases: [], label: "Hyperbole", note: "exaggeration", category: "context", example: "This backpack weighs a million pounds /hyp" },
+    { tag: "/m", aliases: [], label: "Metaphorically", note: "", category: "context", example: "My brain is completely fried right now /m" },
+    { tag: "/p", aliases: [], label: "Platonic", note: "friendly affection", category: "context", example: "I love you so much, bestie /p" },
+    { tag: "/r", aliases: [], label: "Romantic", note: "", category: "context", example: "I miss you already /r" },
+    { tag: "/q", aliases: [], label: "Quote", note: "", category: "context", example: "To be or not to be /q" },
+    { tag: "/ly", aliases: ["/l"], label: "Lyrics", note: "", category: "context", example: "Is this the real life, is this just fantasy /ly" },
+    { tag: "/ref", aliases: [], label: "Reference", note: "pop culture/media reference", category: "context", example: "It's over 9000! /ref" },
+    { tag: "/c", aliases: [], label: "Copypasta", note: "reposted internet joke text", category: "context", example: "[Long dramatic paragraph about a video game] /c" }
+  ];
+
+  const LS = { theme: "tonetags.theme", favs: "tonetags.favs.v1", recent: "tonetags.recent.v1", draft: "tonetags.draft.v1" };
+  const MAX_CHARS = 2000;
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+  }
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function icon(name) {
+    return '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+  }
+
+  function formatTime(d) {
+    let h = d.getHours();
+    const m = String(d.getMinutes()).padStart(2, "0");
+    const ap = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return "Today at " + h + ":" + m + " " + ap;
+  }
+
+  function categoryById(id) {
+    return categories.find(function (c) { return c.id === id; }) || categories[0];
+  }
+
+  function scoreEntry(entry, q) {
+    if (!q) return 0;
+    const body = q.startsWith("/") ? q.slice(1) : q;
+    if (!body) return -1;
+    const tagBody = entry.tag.toLowerCase().slice(1);
+    const aliasBodies = entry.aliases.map(function (a) { return a.toLowerCase().slice(1); });
+    if (tagBody === body) return 0;
+    if (aliasBodies.includes(body)) return 1;
+    if (tagBody.startsWith(body)) return 2;
+    if (aliasBodies.some(function (a) { return a.startsWith(body); })) return 3;
+    const label = entry.label.toLowerCase();
+    const note = (entry.note || "").toLowerCase();
+    if (body.length >= 2 && label.includes(body)) return 4;
+    if (note && body.length >= 3 && note.includes(body)) return 5;
+    if (body.length >= 3) {
+      const cat = categoryById(entry.category);
+      if (cat.name.toLowerCase().includes(body) || (cat.hint && cat.hint.toLowerCase().includes(body))) return 6;
+      if (entry.example.toLowerCase().includes(q)) return 7;
+    }
+    return -1;
+  }
+
+  function filterEntries(opts) {
+    const query = (opts.query || "").trim().toLowerCase();
+    const category = opts.category || "all";
+    const sort = opts.sort || "curated";
+    const favSet = new Set(opts.favorites || []);
+    let list = entries.filter(function (e) {
+      if (category === "pinned") return favSet.has(e.tag);
+      if (category !== "all") return e.category === category;
+      return true;
+    });
+    if (query) {
+      list = list.map(function (e) { return { e: e, s: scoreEntry(e, query) }; })
+        .filter(function (x) { return x.s !== -1; })
+        .sort(function (a, b) { return a.s - b.s; })
+        .map(function (x) { return x.e; });
+    } else if (sort === "alpha") {
+      list = list.slice().sort(function (a, b) { return a.tag.slice(1).localeCompare(b.tag.slice(1)); });
+    }
+    return list;
+  }
+
+  function composeMessage(draft) {
+    const text = (draft.text || "").trim();
+    const tags = draft.tags.filter(Boolean).join(" ");
+    return text && tags ? text + " " + tags : (text || tags || "");
+  }
+
+  function markdown(text) {
+    let html = esc(text);
+    html = html.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    html = html.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/__([^_\n]+)__/g, "<u>$1</u>");
+    html = html.replace(/~~([^~\n]+)~~/g, "<s>$1</s>");
+    html = html.replace(/\|\|([^|\n]+)\|\|/g, '<span style="background:#1e1f22;color:transparent;border-radius:3px;">$1</span>');
+    html = html.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+    return html;
+  }
+
+  const savedDraft = loadJSON(LS.draft, {});
+  const state = {
+    theme: loadJSON(LS.theme, "dark") === "light" ? "light" : "dark",
+    favs: loadJSON(LS.favs, []).filter(function (t) { return typeof t === "string"; }),
+    recent: loadJSON(LS.recent, []).filter(function (t) { return typeof t === "string"; }),
+    draft: {
+      text: typeof savedDraft.text === "string" ? savedDraft.text : "",
+      tags: Array.isArray(savedDraft.tags) ? savedDraft.tags.filter(function (t) { return typeof t === "string"; }) : []
+    },
+    view: "dictionary",
+    query: "",
+    category: "all",
+    sort: "curated",
+    pickerCategory: "all"
+  };
+
+  const $ = function (id) { return document.getElementById(id); };
+  const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
+  const pasteKey = isMac ? "⌘V" : "Ctrl+V";
+  const btnTimers = new WeakMap();
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0;";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (_) {}
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function showToast(title, sub, isError) {
+    const region = $("toast-region");
+    region.innerHTML = "";
+    const el = document.createElement("div");
+    el.className = "toast" + (isError ? " is-error" : "");
+    el.innerHTML = '<span class="toast-icon">' + icon(isError ? "x" : "check") + '</span><div>' + esc(title) + (sub ? '<span class="toast-sub">' + esc(sub) + "</span>" : "") + "</div>";
+    region.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2300);
+  }
+
+  function flashBtn(btn, label) {
+    if (btnTimers.has(btn)) clearTimeout(btnTimers.get(btn));
+    if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
+    btn.classList.add("is-copied");
+    btn.innerHTML = icon("check") + "<span>" + (label || "Copied!") + "</span>";
+    btnTimers.set(btn, setTimeout(function () {
+      btn.classList.remove("is-copied");
+      btn.innerHTML = btn.dataset.orig;
+      delete btn.dataset.orig;
+      btnTimers.delete(btn);
+    }, 1300));
+  }
+
+  function pushRecent(str) {
+    state.recent = [str].concat(state.recent.filter(function (t) { return t !== str; })).slice(0, 10);
+    saveJSON(LS.recent, state.recent);
+    renderRecent();
+  }
+
+  async function handleCopy(str, btn, flashLabel) {
+    const ok = await copyText(str);
+    if (!ok) {
+      showToast("Couldn't copy automatically", "Select and copy: " + str, true);
+      return false;
+    }
+    pushRecent(str);
+    if (btn) flashBtn(btn, flashLabel);
+    showToast("Copied " + (str.length > 42 ? str.slice(0, 42) + "…" : str), "Paste into Discord with " + pasteKey);
+    return true;
+  }
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = state.theme;
+    $("theme-icon").innerHTML = '<use href="#' + (state.theme === "dark" ? "i-sun" : "i-moon") + '"></use>';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", state.theme === "dark" ? "#1e1f22" : "#f4f5f8");
+  }
+
+  function switchView(view) {
+    state.view = view;
+    const d = view === "dictionary";
+    $("tab-dictionary").classList.toggle("is-active", d);
+    $("tab-dictionary").setAttribute("aria-selected", String(d));
+    $("tab-builder").classList.toggle("is-active", !d);
+    $("tab-builder").setAttribute("aria-selected", String(!d));
+    $("view-dictionary").hidden = !d;
+    $("view-builder").hidden = d;
+    if (!d) syncBuilder();
+  }
+
+  function renderCategoryPills() {
+    const chips = [];
+    const active = function (id) { return state.category === id ? " is-active" : ""; };
+    const pressed = function (id) { return String(state.category === id); };
+    chips.push('<button type="button" class="filter-chip' + active("all") + '" data-cat="all" aria-pressed="' + pressed("all") + '">All <span class="chip-num">' + entries.length + "</span></button>");
+    chips.push('<button type="button" class="filter-chip' + active("pinned") + '" data-cat="pinned" aria-pressed="' + pressed("pinned") + '">★ Pinned <span class="chip-num">' + state.favs.length + "</span></button>");
+    categories.forEach(function (cat) {
+      const count = entries.filter(function (e) { return e.category === cat.id; }).length;
+      chips.push('<button type="button" class="filter-chip' + active(cat.id) + '" data-cat="' + cat.id + '" aria-pressed="' + pressed(cat.id) + '"><span class="cat-dot" style="--dot:' + cat.color + '"></span>' + esc(cat.name) + ' <span class="chip-num">' + count + "</span></button>");
+    });
+    $("category-pills").innerHTML = chips.join("");
+  }
+
+  function renderRecent() {
+    const bar = $("recent-bar");
+    bar.hidden = state.recent.length === 0;
+    $("recent-list").innerHTML = state.recent.map(function (t) {
+      return '<button type="button" class="recent-pill" data-recent="' + esc(t) + '" title="Copy ' + esc(t) + ' again">' + esc(t) + "</button>";
+    }).join("");
+  }
+
+  function renderCard(entry) {
+    const cat = categoryById(entry.category);
+    const isFav = state.favs.includes(entry.tag);
+    const inDraft = state.draft.tags.includes(entry.tag);
+    const aliases = entry.aliases.map(function (a) {
+      return '<button type="button" class="alias-chip" data-copy="' + esc(a) + '" title="Copy ' + esc(a) + '">' + esc(a) + "</button>";
+    }).join("");
+
+    return '<article class="tag-card" style="--accent:' + cat.color + '" data-card-tag="' + esc(entry.tag) + '">' +
+      '<div class="card-top">' +
+        '<div class="tag-main-group">' +
+          '<button type="button" class="tag-pill-main" data-copy="' + esc(entry.tag) + '" title="Copy ' + esc(entry.tag) + '">' + esc(entry.tag) + icon("copy") + "</button>" +
+          aliases +
+        "</div>" +
+        '<button type="button" class="star-btn' + (isFav ? " is-fav" : "") + '" data-fav="' + esc(entry.tag) + '" aria-pressed="' + isFav + '" title="' + (isFav ? "Unpin" : "Pin to favorites") + '" aria-label="' + (isFav ? "Unpin " : "Pin ") + esc(entry.tag) + '">' + icon("star") + "</button>" +
+      "</div>" +
+      '<div class="card-meaning">' +
+        '<h3 class="card-label">' + esc(entry.label) + "</h3>" +
+        (entry.note ? '<p class="card-note">' + esc(entry.note) + "</p>" : "") +
+      "</div>" +
+      '<div class="example-box">' +
+        '<div class="example-content"><span class="example-tag-label">Example</span><p class="example-text">' + esc(entry.example) + "</p></div>" +
+        '<button type="button" class="example-copy-btn" data-copy="' + esc(entry.example) + '" aria-label="Copy example message" title="Copy full example message">' + icon("copy") + "</button>" +
+      "</div>" +
+      '<div class="card-actions">' +
+        '<button type="button" class="btn btn-ghost" data-copy="' + esc(entry.tag) + '">' + icon("copy") + "<span>Copy " + esc(entry.tag) + "</span></button>" +
+        '<button type="button" class="btn btn-ghost btn-draft' + (inDraft ? " is-active" : "") + '" data-draft-toggle="' + esc(entry.tag) + '" aria-pressed="' + inDraft + '" title="' + (inDraft ? "Remove from message builder" : "Add to message builder") + '">' + (inDraft ? icon("check") + "<span>Added</span>" : icon("plus") + "<span>Add</span>") + "</button>" +
+      "</div>" +
+    "</article>";
+  }
+
+  function renderSection(title, iconEmoji, color, list) {
+    return '<section class="cat-section" style="--accent:' + color + '" aria-label="' + esc(title) + '">' +
+      '<div class="cat-header">' +
+        '<span class="cat-icon-badge" aria-hidden="true">' + iconEmoji + "</span>" +
+        '<div class="cat-title-group"><h2>' + esc(title) + "</h2></div>" +
+        '<span class="cat-count">' + list.length + (list.length === 1 ? " tag" : " tags") + "</span>" +
+      "</div>" +
+      '<div class="card-grid">' + list.map(renderCard).join("") + "</div>" +
+    "</section>";
+  }
+
+  function renderDictionary() {
+    const filtered = filterEntries({ query: state.query, category: state.category, sort: state.sort, favorites: state.favs });
+    const hasQuery = Boolean(state.query.trim());
+    $("search-clear").hidden = !state.query;
+    $("search-kbd").hidden = Boolean(state.query);
+    $("sort-select").value = state.sort;
+    renderCategoryPills();
+    renderRecent();
+
+    const meta = $("results-meta");
+    const empty = $("empty-state");
+    if (!filtered.length) {
+      $("dictionary-sections").innerHTML = "";
+      meta.textContent = "";
+      empty.hidden = false;
+      $("empty-title").textContent = state.category === "pinned" && !hasQuery ? "No pinned tags yet" : "No tone tags match “" + (state.query || "that") + "”";
+      $("empty-text").textContent = state.category === "pinned" && !hasQuery ? "Click the ★ star on any tag to pin your favorites here." : "Try another tag, alias, or meaning.";
+      return;
+    }
+
+    empty.hidden = true;
+    meta.textContent = hasQuery || state.category !== "all" ? "Showing " + filtered.length + (filtered.length === 1 ? " tag" : " tags") + (hasQuery ? " for “" + state.query + "”" : "") : "";
+
+    const sections = [];
+    if (state.category === "all" && !hasQuery && state.sort === "curated" && state.favs.length) {
+      const pinned = state.favs.map(function (t) { return entries.find(function (e) { return e.tag === t; }); }).filter(Boolean);
+      if (pinned.length) sections.push(renderSection("Pinned", "⭐", "#f0b232", pinned));
+    }
+
+    if (state.sort === "alpha" && state.category === "all" && !hasQuery) {
+      sections.push(renderSection("All tags (A–Z)", "🔤", "#5865f2", filtered));
+    } else {
+      categories.forEach(function (cat) {
+        const inCat = filtered.filter(function (e) { return e.category === cat.id; });
+        if (inCat.length) {
+          const title = cat.name + (cat.hint ? " (" + cat.hint + ")" : "");
+          sections.push(renderSection(title, cat.icon, cat.color, inCat));
+        }
+      });
+    }
+    $("dictionary-sections").innerHTML = sections.join("");
+  }
+
+  function saveDraft() { saveJSON(LS.draft, state.draft); }
+
+  function syncDraftToggleButtons() {
+    document.querySelectorAll("[data-draft-toggle]").forEach(function (btn) {
+      const tag = btn.getAttribute("data-draft-toggle");
+      const active = state.draft.tags.includes(tag);
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+      btn.title = active ? "Remove from message builder" : "Add to message builder";
+      btn.innerHTML = active ? icon("check") + "<span>Added</span>" : icon("plus") + "<span>Add</span>";
+    });
+  }
+
+  function toggleDraftTag(tag) {
+    state.draft.tags = state.draft.tags.includes(tag)
+      ? state.draft.tags.filter(function (t) { return t !== tag; })
+      : state.draft.tags.concat([tag]);
+    saveDraft();
+    renderDraftTags();
+    renderPickerGrid();
+    renderPreview();
+    syncDraftToggleButtons();
+  }
+
+  function renderPickerPills() {
+    const items = [{ id: "all", name: "All" }].concat(categories.map(function (c) { return { id: c.id, name: c.name, color: c.color }; }));
+    $("picker-pills").innerHTML = items.map(function (item) {
+      const on = state.pickerCategory === item.id;
+      return '<button type="button" class="filter-chip' + (on ? " is-active" : "") + '" data-picker-cat="' + item.id + '" aria-pressed="' + on + '">' + (item.color ? '<span class="cat-dot" style="--dot:' + item.color + '"></span>' : "") + esc(item.name) + "</button>";
+    }).join("");
+  }
+
+  function renderPickerGrid() {
+    const list = entries.filter(function (e) { return state.pickerCategory === "all" || e.category === state.pickerCategory; });
+    $("picker-grid").innerHTML = list.map(function (entry) {
+      const cat = categoryById(entry.category);
+      const on = state.draft.tags.includes(entry.tag);
+      return '<button type="button" class="picker-chip' + (on ? " is-selected" : "") + '" style="--accent:' + cat.color + '" data-picker-tag="' + esc(entry.tag) + '" aria-pressed="' + on + '" title="' + esc(entry.label) + '">' +
+        '<span class="picker-chip-tag">' + esc(entry.tag) + '</span><span class="picker-chip-label">' + esc(entry.label) + "</span></button>";
+    }).join("");
+  }
+
+  function renderDraftTags() {
+    $("draft-tags").innerHTML = state.draft.tags.map(function (t) {
+      return '<span class="draft-tag-chip">' + esc(t) + '<button type="button" data-remove-tag="' + esc(t) + '" aria-label="Remove ' + esc(t) + '">' + icon("x") + "</button></span>";
+    }).join("");
+    $("draft-tags-empty").hidden = state.draft.tags.length > 0;
+    $("builder-badge").hidden = state.draft.tags.length === 0;
+    $("builder-badge").textContent = String(state.draft.tags.length);
+  }
+
+  function renderPreview() {
+    const msg = composeMessage(state.draft);
+    const over = msg.length > MAX_CHARS;
+    const body = msg.trim()
+      ? '<div class="chat-msg-content">' + markdown(msg) + "</div>"
+      : '<div class="chat-msg-content" style="color:#949ba4;font-style:italic;">Your message preview shows here…</div>';
+    $("draft-preview-message").innerHTML =
+      '<div class="chat-msg">' +
+        '<div class="chat-avatar">' + icon("user") + "</div>" +
+        '<div class="chat-msg-body">' +
+          '<div class="chat-msg-meta"><span class="chat-author">You</span><span class="chat-time">' + esc(formatTime(new Date())) + "</span>" + (over ? '<span style="color:#f23f43;font-size:11px;font-weight:700;">over 2000</span>' : "") + "</div>" +
+          body +
+        "</div>" +
+      "</div>";
+    $("char-count").textContent = msg.length + " / " + MAX_CHARS;
+    $("char-count").classList.toggle("is-over", over);
+  }
+
+  function syncBuilder() {
+    $("draft-text").value = state.draft.text;
+    renderPickerPills();
+    renderPickerGrid();
+    renderDraftTags();
+    renderPreview();
+    syncDraftToggleButtons();
+  }
+
+  async function copyDraft() {
+    const msg = composeMessage(state.draft);
+    if (!msg) {
+      showToast("Nothing to copy yet", "Type a message or add a tag first.", true);
+      return;
+    }
+    if (msg.length > MAX_CHARS) {
+      showToast("Too long for Discord", "Discord's limit is 2,000 characters — shorten it first.", true);
+      return;
+    }
+    await handleCopy(msg, $("btn-copy-draft"), "Copied!");
+  }
+
+  $("tab-dictionary").addEventListener("click", function () { switchView("dictionary"); });
+  $("tab-builder").addEventListener("click", function () { switchView("builder"); });
+  $("btn-theme").addEventListener("click", function () {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    saveJSON(LS.theme, state.theme);
+    applyTheme();
+  });
+
+  $("search-input").addEventListener("input", function (e) {
+    state.query = e.target.value;
+    renderDictionary();
+  });
+  $("search-input").addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      state.query = "";
+      $("search-input").value = "";
+      renderDictionary();
+    }
+  });
+  $("search-clear").addEventListener("click", function () {
+    state.query = "";
+    $("search-input").value = "";
+    renderDictionary();
+    $("search-input").focus();
+  });
+  $("category-pills").addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-cat]");
+    if (!btn) return;
+    state.category = btn.getAttribute("data-cat");
+    renderDictionary();
+  });
+  $("sort-select").addEventListener("change", function (e) {
+    state.sort = e.target.value;
+    renderDictionary();
+  });
+  $("recent-list").addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-recent]");
+    if (btn) handleCopy(btn.getAttribute("data-recent"), btn);
+  });
+  $("btn-clear-recent").addEventListener("click", function () {
+    state.recent = [];
+    saveJSON(LS.recent, state.recent);
+    renderRecent();
+  });
+  $("btn-empty-clear").addEventListener("click", function () {
+    state.query = "";
+    state.category = "all";
+    $("search-input").value = "";
+    renderDictionary();
+  });
+
+  $("dictionary-sections").addEventListener("click", function (e) {
+    const copyBtn = e.target.closest("[data-copy]");
+    if (copyBtn) {
+      handleCopy(copyBtn.getAttribute("data-copy"), copyBtn);
+      return;
+    }
+    const favBtn = e.target.closest("[data-fav]");
+    if (favBtn) {
+      const tag = favBtn.getAttribute("data-fav");
+      state.favs = state.favs.includes(tag) ? state.favs.filter(function (t) { return t !== tag; }) : [tag].concat(state.favs);
+      saveJSON(LS.favs, state.favs);
+      renderDictionary();
+      return;
+    }
+    const draftBtn = e.target.closest("[data-draft-toggle]");
+    if (draftBtn) toggleDraftTag(draftBtn.getAttribute("data-draft-toggle"));
+  });
+
+  $("draft-text").addEventListener("input", function (e) {
+    state.draft.text = e.target.value;
+    saveDraft();
+    renderPreview();
+  });
+  $("draft-tags").addEventListener("click", function (e) {
+    const rm = e.target.closest("[data-remove-tag]");
+    if (rm) toggleDraftTag(rm.getAttribute("data-remove-tag"));
+  });
+  $("picker-pills").addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-picker-cat]");
+    if (!btn) return;
+    state.pickerCategory = btn.getAttribute("data-picker-cat");
+    renderPickerPills();
+    renderPickerGrid();
+  });
+  $("picker-grid").addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-picker-tag]");
+    if (btn) toggleDraftTag(btn.getAttribute("data-picker-tag"));
+  });
+  $("btn-copy-draft").addEventListener("click", copyDraft);
+  $("btn-clear-draft").addEventListener("click", function () {
+    state.draft.text = "";
+    state.draft.tags = [];
+    saveDraft();
+    syncBuilder();
+    $("draft-text").focus();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+    if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+      e.preventDefault();
+      if (state.view !== "dictionary") switchView("dictionary");
+      $("search-input").focus();
+      $("search-input").select();
+    } else if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && state.view === "builder") {
+      e.preventDefault();
+      copyDraft();
+    }
+  });
+
+  window.ToneTags = { filterEntries: filterEntries, composeMessage: composeMessage, entries: entries, state: state };
+
+  applyTheme();
+  renderDictionary();
+  syncBuilder();
+})();
+</script>
+</body>
+</html>
