@@ -6,7 +6,9 @@ An app and website that helps people connect more smoothly with neurodivergent i
 What it does
 
 • Clarifies intent with clear, easy-to-read tone indicators.
+
 • Simulates vocal tone so you can hear the inflection behind a text.
+
 • Shows real-life delivery by illustrating the facial expressions and body language that match the message.
 
 Why it matters
